@@ -1,0 +1,709 @@
+--- START OF FILE text/html ---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Tarin ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500&family=Allura&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Background updated to Pinkish Theme */
+  --black: #2d0a1a; 
+  --plum: #3d0f25;
+  --plum-2: #4a1831;
+  --gold: #d4af37;
+  --gold-bright: #ffdf7e;
+  --gold-soft: #f4e0a3;
+  --pink: #ff9fc7;
+  --pink-deep: #e88fb4;
+  --pink-soft: #ffd3e6;
+  --rose-pink: #e8a5c2;
+  --dusty-pink: #b27a91;
+  --champagne: #f7e7ce;
+  --ivory: #f6efe4;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --serif: 'Playfair Display', serif;
+  --script: 'Great Vibes', cursive;
+  --fancy: 'Allura', cursive;
+  --body: 'Cormorant Garamond', serif;
+  --ui: 'Poppins', sans-serif;
+  --shadow-lux: 0 20px 50px rgba(0,0,0,0.4), 0 5px 15px rgba(0,0,0,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  width:100%;height:100%;
+  background:var(--black);
+  color:var(--ivory);
+  overflow:hidden;
+  font-family:var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- LOADING SCREEN ---------- */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--black);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-heart{
+  width:50px;height:50px;position:relative;margin-bottom:26px;
+  animation:pulseHeart 1.2s ease-in-out infinite;
+}
+.loader-heart svg{width:100%;height:100%;filter:drop-shadow(0 0 15px var(--pink));}
+@keyframes pulseHeart{0%,100%{transform:scale(0.9);}50%{transform:scale(1.1);}}
+.loader-text{
+  font-family:var(--ui);font-size:0.75rem;letter-spacing:0.5em;
+  text-transform:uppercase;color:var(--gold-soft);opacity:0.8;
+}
+
+/* ---------- LUXURY BACKGROUND (PINK THEME) ---------- */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #1a050d;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 105, 180, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(232, 143, 180, 0.12) 0%, transparent 40%);
+}
+.aurora-veil {
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(255, 159, 199, 0.08),
+    rgba(212, 175, 55, 0.04),
+    rgba(232, 165, 194, 0.06),
+    rgba(255, 159, 199, 0.08)
+  );
+  animation: auroraSpin 60s linear infinite;
+  filter: blur(100px);
+}
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.35;
+  z-index: -1;
+  animation: blobFloat 40s ease-in-out infinite alternate;
+}
+.blob-1 { width: 700px; height: 700px; background: #ff4d94; top: -20%; left: -10%; }
+.blob-2 { width: 600px; height: 600px; background: #800040; bottom: -10%; right: -10%; animation-delay: -5s; }
+.blob-3 { width: 500px; height: 500px; background: #e8a5c2; top: 30%; left: 20%; animation-delay: -10s; }
+
+@keyframes blobFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5vw, 10vh) scale(1.1); }
+  100% { transform: translate(-2vw, -5vh) scale(0.95); }
+}
+@keyframes auroraSpin{to{transform:rotate(360deg);}}
+
+.luxury-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle, transparent 30%, rgba(45, 10, 26, 0.4) 100%),
+    url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.3;
+}
+
+#particle-field{position:fixed;inset:0;z-index:1;pointer-events:none;}
+.p-item{position:absolute;bottom:-5%;opacity:0;will-change:transform,opacity;}
+.p-heart{color:var(--pink);filter:drop-shadow(0 0 8px rgba(255,159,199,0.6));}
+.p-spark{width:3px;height:3px;background:var(--gold-soft);border-radius:50%;box-shadow:0 0 10px 2px var(--gold-soft);}
+@keyframes floatUp{
+  0%{opacity:0;transform:translateY(0) scale(0.6) rotate(0deg);}
+  15%{opacity:0.8;}
+  100%{opacity:0;transform:translateY(-110vh) scale(1.1) rotate(20deg);}
+}
+
+/* ---------- APP SHELL & TRANSITIONS ---------- */
+#app{position:relative;width:100%;height:100vh;z-index:2;}
+.page{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:scale(1.05) translateY(10px);
+  filter: blur(10px);
+  transition: opacity 1.2s cubic-bezier(.22,1,.36,1), transform 1.2s cubic-bezier(.22,1,.36,1), filter 1.2s cubic-bezier(.22,1,.36,1), visibility 1.2s;
+}
+.page.active{opacity:1;visibility:visible;pointer-events:auto;transform:scale(1) translateY(0); filter: blur(0);}
+
+#progress{
+  position:fixed;top:30px;left:50%;transform:translateX(-50%);
+  display:flex;gap:12px;z-index:100;
+}
+#progress .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);transition:all 0.6s cubic-bezier(0.4, 0, 0.2, 1);}
+#progress .dot.on{background:var(--gold);box-shadow:0 0 15px var(--gold);width:26px;border-radius:6px;}
+
+/* ---------- PREMIUM BUTTONS ---------- */
+.glow-btn{
+  font-family:var(--ui);font-size:0.85rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--black);background:linear-gradient(135deg,var(--gold-soft),var(--gold),var(--gold-bright));
+  background-size: 200% auto;
+  border:none;padding:18px 42px;border-radius:50px;cursor:pointer;
+  box-shadow:0 10px 35px rgba(212,175,55,0.3), inset 0 0 0 1px rgba(255,255,255,0.3);
+  transition:all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position:relative;font-weight: 500;
+}
+.glow-btn:hover{
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 20px 45px rgba(212,175,55,0.5), inset 0 0 0 1px rgba(255,255,255,0.5);
+  background-position: right center;
+}
+.glow-btn:active{transform:translateY(-1px) scale(0.98);}
+
+.arrow-btn{
+  width:50px;height:50px;border-radius:50%;border:1px solid var(--glass-border);
+  background:var(--glass);color:var(--gold-soft);font-size:1.2rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+.arrow-btn:hover{background:rgba(255,255,255,0.1);transform:scale(1.1);border-color:var(--gold);}
+
+/* ---------- GLASS CARDS ---------- */
+.glass-panel{
+  background:var(--glass);backdrop-filter:blur(25px) saturate(160%);
+  border:1px solid var(--glass-border);border-radius:30px;
+  box-shadow: var(--shadow-lux);
+}
+
+/* =================================================
+   PAGE 1 — HERO
+================================================= */
+.hero-wrap{text-align:center;padding:0 24px;max-width:850px;}
+.eyebrow{
+  font-family:var(--ui);font-size:0.75rem;letter-spacing:0.5em;
+  color:var(--gold-soft);text-transform:uppercase;margin-bottom: 20px;
+}
+.hero-title{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2.8rem,9vw,5.5rem);
+  line-height:1.1;margin-bottom:10px;
+  background:linear-gradient(to right, var(--ivory), var(--gold-soft), var(--pink-soft), var(--ivory));
+  background-size:200% auto; -webkit-background-clip:text; color:transparent;
+  animation: shimmer 8s linear infinite;
+  text-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+@keyframes shimmer{to{background-position:200% center;}}
+.hero-sub{
+  font-family:var(--fancy);font-size:clamp(2.2rem,6vw,3.6rem);
+  color:var(--pink-soft);margin-bottom:30px;
+  text-shadow:0 0 20px rgba(255,159,199,0.4);
+}
+.typing-line{
+  font-family:var(--body);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.5rem);
+  color:rgba(246,239,228,0.9);line-height:1.8;
+  max-width:650px;margin:0 auto 40px;min-height: 4em;
+}
+
+/* =================================================
+   PAGE 2 — QUOTES
+================================================= */
+.quote-card{
+  width:min(700px, 90vw); padding:65px 50px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.quote-card::before{
+  content:'“';position:absolute;top:-10px;left:30px;
+  font-family:var(--serif);font-size:10rem;color:var(--gold);opacity:0.1;
+}
+.quote-text{
+  font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(1.3rem,3.2vw,1.9rem);line-height:1.6;color:var(--ivory);
+  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0; transform: translateY(20px);
+}
+.quote-text.show{opacity:1;transform:translateY(0);}
+.quote-text.exit{opacity:0;transform:translateY(-20px);}
+
+.quote-nav{display:flex;align-items:center;justify-content:center;gap:25px;margin-top:40px;}
+.quote-counter{font-family:var(--ui);font-size:0.8rem;letter-spacing:0.2em;color:rgba(246,239,228,0.5);}
+
+/* =================================================
+   PAGE 3 — CAKE
+================================================= */
+.cake-svg{
+  width:min(400px,85vw);height:auto;
+  filter:drop-shadow(0 40px 60px rgba(0,0,0,0.6));
+  margin: 20px 0;
+}
+.cake-title{font-family:var(--serif);font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--gold-soft);margin-bottom:8px;}
+.cake-sub{font-family:var(--ui);font-size:0.85rem;letter-spacing:0.15em;color:rgba(255,255,255,0.5);margin-bottom:40px;}
+.wish-msg{
+  font-family:var(--fancy);font-size:clamp(2rem,5vw,3rem);color:var(--pink-soft);
+  margin-top:30px;opacity:0;transform:translateY(20px);transition:all 1s ease;
+}
+.wish-msg.show{opacity:1;transform:translateY(0);}
+
+/* =================================================
+   PAGE 4 — LETTER (WITH GOLD BORDER)
+================================================= */
+.envelope{
+  width:min(340px,80vw);height:220px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+}
+.paper{
+  width:min(600px,92vw); max-height:0; opacity:0;
+  background:#fffdf9 url('https://www.transparenttextures.com/patterns/natural-paper.png');
+  border-radius:8px; margin-top:30px; position:relative;
+  transition: max-height 1.5s cubic-bezier(.22,1,.36,1), opacity 0.8s ease;
+  box-shadow: var(--shadow-lux);
+  /* Added Strong Golden Border */
+  border: 4px double var(--gold); 
+  overflow: hidden;
+}
+.paper::after{
+  content:''; position:absolute; inset:8px;
+  border: 1px solid rgba(212, 175, 55, 0.4); pointer-events:none;
+}
+.paper.unfold{max-height:75vh; opacity:1; padding:45px 40px;}
+.paper-inner{
+  font-family:var(--body);color:#2c2118;font-size:clamp(1.1rem, 2.2vw, 1.25rem);
+  line-height:1.9; overflow-y:auto; max-height:60vh; padding-right:10px;
+  position: relative; z-index: 2;
+}
+.paper-inner::-webkit-scrollbar{width:4px;}
+.paper-inner::-webkit-scrollbar-thumb{background:var(--gold-soft);border-radius:10px;}
+
+.paper-greet{font-family:var(--fancy);font-size:2rem;color:#7a1f4b;display:block;margin-bottom:20px;}
+.paper-sign{font-family:var(--fancy);font-size:1.8rem;color:#7a1f4b;display:block;margin-top:30px;line-height:1.2;}
+
+/* =================================================
+   MUSIC & FINALE
+================================================= */
+#music-player{
+  position:fixed;bottom:30px;right:30px;z-index:200;
+  background:rgba(61, 15, 37, 0.8);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);border-radius:50px;padding:12px 20px;
+  display:flex;align-items:center;gap:15px;box-shadow:var(--shadow-lux);
+  opacity:0;transform:translateY(20px);transition:all 0.8s ease;
+}
+#music-player.show{opacity:1;transform:translateY(0);}
+#music-toggle{
+  width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--gold);display:flex;align-items:center;justify-content:center;
+  color:var(--black);transition:0.3s;
+}
+#music-toggle:hover{transform:scale(1.1);background:var(--gold-bright);}
+
+#finale{
+  position:fixed;inset:0;z-index:500;
+  background:radial-gradient(circle at 50% 30%, #4a1831, #1a050d 80%);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity 2s ease;
+}
+#finale.show{opacity:1;visibility:visible;pointer-events:auto;}
+.moon{
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #fffcea, var(--gold-soft) 60%, #b8860b);
+  box-shadow: 0 0 100px 20px rgba(244, 224, 163, 0.3);
+  margin-bottom:40px;
+}
+
+#fx-canvas{position:fixed;inset:0;z-index:600;pointer-events:none;}
+
+@media (max-width:600px){
+  .quote-card{padding:45px 25px;}
+  .paper.unfold{padding:40px 25px;}
+  .hero-title{font-size: 3.2rem;}
+  .paper-greet{font-size: 1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-heart">
+    <svg viewBox="0 0 32 29" fill="none"><path d="M16 28.5s-13-8-15-16.5C-0.5 5 4 0.5 9 1c3.5.4 5.7 2.8 7 5.2C17.3 3.8 19.5 1.4 23 1c5-.5 9.5 4 8 11-2 8.5-15 16.5-15 16.5z" fill="#ff9fc7"/></svg>
+  </div>
+  <div class="loader-text">Preparing the Magic</div>
+</div>
+
+<div class="aurora-bg">
+    <div class="aurora-veil"></div>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="luxury-overlay"></div>
+</div>
+<div id="particle-field"></div>
+
+<div id="progress">
+  <div class="dot on" data-p="1"></div>
+  <div class="dot" data-p="2"></div>
+  <div class="dot" data-p="3"></div>
+  <div class="dot" data-p="4"></div>
+</div>
+
+<div id="app">
+  <!-- PAGE 1 -->
+  <section class="page active" id="page-1">
+    <div class="hero-wrap">
+      <div class="eyebrow">July 28 • A Celestial Celebration</div>
+      <h1 class="hero-title">Happy Birthday TARIN</h1>
+      <div class="hero-sub">My Lokkhi Pakhi ❤️</div>
+      <p class="typing-line" id="typing-line"><span id="typing-text"></span><span id="typing-cursor">&nbsp;</span></p>
+      <div class="hero-cta">
+        <button class="glow-btn" id="open-surprise">Discover the Surprise</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="page-2">
+    <div class="quotes-wrap">
+      <div class="eyebrow" style="text-align:center; margin-bottom:15px;">A Collection of Affection</div>
+      <div class="glass-panel quote-card">
+        <p class="quote-text show" id="quote-text"></p>
+      </div>
+      <div class="quote-nav">
+        <button class="arrow-btn" id="quote-prev"><span>&#8592;</span></button>
+        <span class="quote-counter" id="quote-counter">1 / 18</span>
+        <button class="arrow-btn" id="quote-next"><span>&#8594;</span></button>
+      </div>
+      <div style="text-align:center; margin-top:40px;">
+        <button class="glow-btn" id="to-cake">Sweeten the Day</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="page-3">
+    <div class="cake-wrap" style="text-align:center;">
+      <div class="cake-title">Make a Sacred Wish</div>
+      <div class="cake-sub">Gently touch each flame, Pakhi</div>
+      <div id="cake-holder" style="position:relative;display:inline-block;">
+        <svg class="cake-svg" viewBox="0 0 340 300" id="cake-svg">
+          <defs>
+            <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4d0f2a"/><stop offset="100%" stop-color="#210512"/></linearGradient>
+            <linearGradient id="layer1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7a1f4b"/><stop offset="100%" stop-color="#3d0f25"/></linearGradient>
+            <linearGradient id="layer2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b22c66"/><stop offset="100%" stop-color="#5a1633"/></linearGradient>
+            <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f2e6d0"/></linearGradient>
+          </defs>
+          <ellipse cx="170" cy="275" rx="140" ry="12" fill="url(#plate)"/>
+          <rect x="55" y="195" width="230" height="75" rx="12" fill="url(#layer1)"/>
+          <rect x="55" y="195" width="230" height="15" rx="8" fill="url(#icing)"/>
+          <rect x="75" y="130" width="190" height="75" rx="12" fill="url(#layer2)"/>
+          <rect x="75" y="130" width="190" height="15" rx="8" fill="url(#icing)"/>
+          <g id="candles"></g>
+        </svg>
+      </div>
+      <p class="wish-msg" id="wish-msg">✨ May your heart's desires come true ✨</p>
+      <div style="margin-top:20px; opacity:0.6; font-size:0.8rem; letter-spacing:0.1em;" id="cake-hint">0 / 5 Candles Blown</div>
+      <div id="letter-cta" style="margin-top:40px; opacity:0; pointer-events:none; transition:1s;">
+        <button class="glow-btn" id="open-letter-page">Read My Letter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" id="page-4">
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+      <div id="envelope-zone" style="cursor:pointer; perspective:1000px;">
+        <div class="envelope" id="envelope" style="position:relative; width:320px; height:200px; transition: 1s cubic-bezier(0.4,0,0.2,1);">
+          <div style="position:absolute; inset:0; background:#4a1831; border-radius:8px; border:1px solid rgba(255,255,255,0.05);"></div>
+          <div style="position:absolute; bottom:25px; width:100%; text-align:center; font-family:var(--fancy); font-size:1.5rem; color:var(--pink-soft);">To Amar Pakhi</div>
+          <div id="env-flap" style="position:absolute; top:0; left:0; width:100%; height:0; border-left:160px solid transparent; border-right:160px solid transparent; border-top:110px solid #5d1e3e; transform-origin:top; transition: 1s cubic-bezier(0.6, -0.2, 0.3, 1.4); z-index:10;"></div>
+          <div id="env-seal" style="position:absolute; top:88px; left:50%; transform:translateX(-50%); width:44px; height:44px; background:radial-gradient(circle, var(--gold-soft), var(--gold)); border-radius:50%; z-index:11; display:flex; align-items:center; justify-content:center; font-family:var(--fancy); color:#3a2a08; font-weight:bold; box-shadow:0 5px 15px rgba(0,0,0,0.3);">OB</div>
+        </div>
+        <p id="env-label" style="text-align:center; margin-top:20px; font-family:var(--ui); font-size:0.75rem; letter-spacing:0.2em; color:rgba(255,255,255,0.4);">TAP TO OPEN</p>
+      </div>
+      <div class="paper" id="paper">
+        <div class="paper-inner" id="paper-inner"></div>
+        <div id="letter-actions" style="margin-top:30px; opacity:0; transition:1s; text-align:center;">
+          <button class="glow-btn" id="to-finale">With All My Heart ❤️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="music-player">
+  <button id="music-toggle">&#9658;</button>
+  <input type="range" id="music-vol" min="0" max="100" value="40" style="width:70px; accent-color:var(--gold);">
+  <span style="font-family:var(--ui); font-size:0.6rem; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:1px;">Lullaby</span>
+</div>
+
+<div id="finale">
+  <div class="moon"></div>
+  <p style="font-family:var(--serif); font-style:italic; font-size:1.6rem; color:var(--ivory); max-width:600px; text-align:center; padding:0 30px; line-height:1.6;">"Thank you for being the most special person in my life."</p>
+  <p style="font-family:var(--fancy); font-size:2.5rem; color:var(--pink-soft); margin-top:30px; text-shadow: 0 0 20px rgba(255,159,199,0.5);">❤️ Forever Your Chottu BBU — OSRU ❤️</p>
+</div>
+
+<canvas id="fx-canvas"></canvas>
+
+<script>
+const $ = (s)=>document.querySelector(s);
+const $$ = (s)=>[...document.querySelectorAll(s)];
+
+/* --- LOADER & TYPING --- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    $('#loader').classList.add('hide');
+    const typingMsg = "Today isn't just another day...\nToday is the day Allah gifted this world with someone very precious to me.";
+    typeEmotional($('#typing-text'), typingMsg.replace(/\n/g, '<br>'), null, 35);
+  }, 1200);
+});
+
+/* --- PARTICLES --- */
+function spawnParticle(){
+  const el = document.createElement('div');
+  el.className = 'p-item';
+  const isHeart = Math.random() > 0.4;
+  el.style.left = Math.random() * 100 + 'vw';
+  const dur = 8 + Math.random() * 8;
+  el.style.animation = `floatUp ${dur}s linear forwards`;
+  if(isHeart){
+    el.classList.add('p-heart');
+    el.innerHTML = `<svg viewBox="0 0 32 29" width="16" height="14"><path d="M16 28.5s-13-8-15-16.5C-0.5 5 4 0.5 9 1c3.5.4 5.7 2.8 7 5.2C17.3 3.8 19.5 1.4 23 1c5-.5 9.5 4 8 11-2 8.5-15 16.5-15 16.5z" fill="currentColor"/></svg>`;
+  } else {
+    el.classList.add('p-spark');
+  }
+  $('#particle-field').appendChild(el);
+  setTimeout(() => el.remove(), dur * 1000);
+}
+setInterval(spawnParticle, 600);
+
+/* --- NAVIGATION --- */
+function goTo(n){
+  $$('.page').forEach(p => p.classList.remove('active'));
+  $(`#page-${n}`).classList.add('active');
+  $$('#progress .dot').forEach(d => d.classList.toggle('on', +d.dataset.p === n));
+}
+$('#open-surprise').onclick = () => { goTo(2); renderQuote(); };
+$('#to-cake').onclick = () => goTo(3);
+$('#open-letter-page').onclick = () => goTo(4);
+
+/* --- QUOTES SYSTEM --- */
+const quotes = [
+  "You are one of the most beautiful blessings in my life.",
+  "No matter where life takes us, you'll always have a special place in my heart.",
+  "Our friendship is priceless.",
+  "Your smile can make my worst day better.",
+  "Thank you for existing.",
+  "I pray Allah always keeps you happy.",
+  "A good friend knows your stories. A best friend helped you write them.",
+  "Some people feel like home — you're one of them.",
+  "Distance means nothing when someone means everything.",
+  "You don't just make my days brighter, you make my life better.",
+  "True friendship isn't about being inseparable, it's being separated and nothing changes.",
+  "With you, silence is comfortable and laughter is easy.",
+  "You are proof that Allah listens to prayers for good people.",
+  "The best kind of friend is the one you could sit on a porch with, never say a word, and walk away feeling like it was the best conversation you've ever had.",
+  "You are my favorite notification.",
+  "A friend like you comes once in a lifetime, and I got lucky.",
+  "May your birthday be as wonderful and as special as you are.",
+  "Here's to another year of memories, madness, and everything in between."
+];
+let qIdx = 0;
+function renderQuote(){
+  const el = $('#quote-text');
+  el.classList.remove('show');
+  el.classList.add('exit');
+  setTimeout(() => {
+    el.textContent = quotes[qIdx];
+    el.classList.remove('exit');
+    el.classList.add('show');
+    $('#quote-counter').textContent = `${qIdx + 1} / ${quotes.length}`;
+  }, 500);
+}
+$('#quote-next').onclick = () => { qIdx = (qIdx + 1) % quotes.length; renderQuote(); };
+$('#quote-prev').onclick = () => { qIdx = (qIdx - 1 + quotes.length) % quotes.length; renderQuote(); };
+
+/* --- CAKE LOGIC --- */
+const candlesG = $('#candles');
+const candX = [100, 135, 170, 205, 240];
+let blown = 0;
+candX.forEach((x, i) => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.style.cursor = 'pointer';
+  g.innerHTML = `
+    <rect x="${x-4}" y="95" width="8" height="40" rx="2" fill="${['#ff9fc7','#f4e0a3','#c98bd9','#9fd8ff','#ffb37a'][i%5]}"/>
+    <circle class="glow" cx="${x}" cy="88" r="12" fill="#ffdd88" opacity="0.3"/>
+    <path class="flame" d="M${x} 74 c5 7 5 14 0 19 c-5-5-5-12 0-19z" fill="orange">
+      <animate attributeName="opacity" values="1;0.7;1" dur="1.5s" repeatCount="indefinite" />
+    </path>
+  `;
+  g.onclick = () => {
+    if(g.classList.contains('out')) return;
+    g.classList.add('out');
+    g.querySelector('.flame').style.display = 'none';
+    g.querySelector('.glow').style.display = 'none';
+    blown++;
+    $('#cake-hint').textContent = `${blown} / 5 Candles Blown`;
+    if(blown === 5) {
+      $('#wish-msg').classList.add('show');
+      setTimeout(() => { 
+          $('#letter-cta').style.opacity = '1'; 
+          $('#letter-cta').style.pointerEvents = 'auto'; 
+          launchConfetti();
+      }, 1000);
+    }
+  };
+  candlesG.appendChild(g);
+});
+
+/* --- LETTER LOGIC --- */
+let envOpen = false;
+$('#envelope-zone').onclick = () => {
+  if(envOpen) return;
+  envOpen = true;
+  $('#env-flap').style.transform = 'rotateX(180deg)';
+  $('#env-seal').style.opacity = '0';
+  setTimeout(() => {
+    $('#envelope-zone').style.opacity = '0';
+    $('#envelope-zone').style.transform = 'translateY(-50px) scale(0.8)';
+    setTimeout(() => {
+      $('#envelope-zone').style.display = 'none';
+      $('#paper').classList.add('unfold');
+      typeLetter();
+      $('#music-player').classList.add('show');
+    }, 800);
+  }, 1000);
+};
+
+async function typeLetter(){
+  const lines = [
+    `<span class="paper-greet">Dear Amar Lokkhi Pakhi, ❤️</span>`,
+    `Ami kivabe amar onuvuti prokash korbo bujhtei parsi na. Ajke amar priyo manush tar jonmodin... amar chottu BBU tar jonmodin. 🥹🎂`,
+    `Prothomei toke onek onek Happy Birthday, amar lokkhi Pakhi. Allah toke shobshomoy sustho, hashikhushi ar shantite rakhuk. Tor jiboner protita shopno jeno Allah puron kore den.`,
+    `Tui janos? Ami toke kottu valobashi, seta hoyto ami konodin thik moto bujhai dite pari nai.`,
+    `Kichu shomoy hoyto toke onek kosto disi, rag korchi, vul bujhechi. Oigular jonno ami mon theke Sorry, BBU.`,
+    `Tui amar jiboner onek special ekjon manush. Tor sathe kotha bola, hasi, rag, obhiman—ei choto choto muhurto gulo amar onek priyo. Tor ekta messageo amar pura din ta valo kore dite pare.`,
+    `Ami chai Allah amader friendship ta sara jibon bachiye rakhun. Jotoi rag hok, jotoi obhiman hok, amader bondhutto jeno kokhono noshto na hoy.`,
+    `Ami jotoi rag kori na keno, amake chere jas na. Amar vul hole amake bokis, shashon koris, kintu amake eka fele jas na.`,
+    `Tor hashi shobshomoy emni shundor thakuk. Tor chokhe kokhono oshru na asuk. Tui jekhanei thakish, shobshomoy valo thakish, khushi thakish.`,
+    `Tor moto ekjon manush amar jibone thakar jonno ami Allahr kase onk kritoggo.`,
+    `Abaro bolchi— Happy Birthday AMR SHONA PAKHI. 🩷🎉`,
+    `I LOVE YOUUUUUUU SOOOOOO MUCH. ❤️`,
+    `Allah toke shobshomoy hefajote rakhun AMIN`,
+    `<span class="paper-sign">Your Chottu cute BBU,<br>OSRU 🤍</span>`
+  ];
+  const container = $('#paper-inner');
+  for(let line of lines){
+    const p = document.createElement('p');
+    p.style.marginBottom = '18px';
+    container.appendChild(p);
+    await typeEmotional(p, line, container, 30);
+    await new Promise(r => setTimeout(r, 600));
+  }
+  $('#letter-actions').style.opacity = '1';
+}
+
+async function typeEmotional(el, html, scrollContainer, speed){
+  return new Promise(async (res) => {
+    let tokens = [];
+    let i = 0;
+    while(i < html.length){
+      if(html[i] === '<'){
+        let tag = '';
+        while(html[i] !== '>'){ tag += html[i]; i++; }
+        tag += '>'; i++; tokens.push({type:'tag', content:tag});
+      } else {
+        tokens.push({type:'char', content:html[i]}); i++;
+      }
+    }
+    let current = '';
+    for(let t of tokens){
+      current += t.content;
+      el.innerHTML = current + '<span style="border-right:2px solid var(--gold); margin-left:2px; animation:blink 0.8s infinite;"></span>';
+      if(t.type === 'char'){
+        let d = speed + Math.random()*20;
+        if(['.', '!', '?'].includes(t.content)) d = 500;
+        if([','].includes(t.content)) d = 300;
+        await new Promise(r => setTimeout(r, d));
+      }
+      if(scrollContainer) scrollContainer.scrollTop = scrollContainer.scrollHeight;
+    }
+    el.innerHTML = current;
+    res();
+  });
+}
+
+/* --- MUSIC --- */
+let actx, pads = [];
+$('#music-toggle').onclick = () => {
+  if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if(actx.state === 'suspended') actx.resume();
+  if(pads.length > 0){
+    pads.forEach(p => p.stop()); pads = [];
+    $('#music-toggle').innerHTML = '&#9658;';
+  } else {
+    const freqs = [261.63, 329.63, 392.00, 523.25];
+    freqs.forEach(f => {
+      const osc = actx.createOscillator();
+      const g = actx.createGain();
+      osc.frequency.value = f;
+      osc.type = 'sine';
+      g.gain.value = ($('#music-vol').value/100) * 0.05;
+      osc.connect(g).connect(actx.destination);
+      osc.start();
+      pads.push({stop: () => { g.gain.setTargetAtTime(0, actx.currentTime, 0.1); osc.stop(actx.currentTime+0.5); }});
+    });
+    $('#music-toggle').innerHTML = '&#10073;&#10073;';
+  }
+};
+
+/* --- FINALE & FX --- */
+$('#to-finale').onclick = () => {
+  $('#finale').classList.add('show');
+  launchConfetti();
+  setInterval(launchFirework, 2000);
+};
+
+const canvas = $('#fx-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.onresize = resize; resize();
+
+function launchConfetti(){
+  for(let i=0; i<100; i++){
+    particles.push({
+      x: canvas.width/2, y: canvas.height/2,
+      vx: (Math.random()-0.5)*15, vy: (Math.random()-0.8)*15,
+      sz: Math.random()*8+4, color: ['#ff9fc7','#d4af37','#f4e0a3'][Math.floor(Math.random()*3)],
+      life: 100, g: 0.2
+    });
+  }
+}
+function launchFirework(){
+  const x = Math.random()*canvas.width;
+  const y = Math.random()*canvas.height/2;
+  const color = ['#ff9fc7','#d4af37','#ffffff'][Math.floor(Math.random()*3)];
+  for(let i=0; i<40; i++){
+    const ang = Math.random()*Math.PI*2;
+    const spd = Math.random()*6+2;
+    particles.push({ x, y, vx: Math.cos(ang)*spd, vy: Math.sin(ang)*spd, sz: 2, color, life: 60, g: 0.1 });
+  }
+}
+
+function anim(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.life--;
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.life/100;
+    ctx.fillRect(p.x, p.y, p.sz, p.sz);
+  });
+  particles = particles.filter(p => p.life > 0);
+  requestAnimationFrame(anim);
+}
+anim();
+</script>
+
+<style>
+@keyframes blink{ 50%{ opacity:0; } }
+</style>
+</body>
+</html>
